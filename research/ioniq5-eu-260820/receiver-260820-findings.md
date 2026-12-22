@@ -9,8 +9,8 @@ SHA-256 of the analysed file:
 repository.
 
 The inspection was done offline with `analyze_receiver.py` and pyelftools;
-disassembly was read with Capstone. It is a static result, not yet an on-car
-test.
+disassembly was read with Capstone. It was then **validated on the car** the
+same day; see [`VALIDATION-2026-12-22.md`](VALIDATION-2026-12-22.md).
 
 ## Result
 
@@ -52,17 +52,27 @@ Details verified:
 rebuilt shim are required for this static finding; the existing
 `ev_aa_model.so` guard logic validates this receiver using the same addresses.
 
-## Still to validate on the car
+## On-car validation (2026-12-22)
 
-- Whether `ev_aa_model.so` validates and arms against the live process and
-  whether Maps receives sensor 23 (`SENSOR 23 ADVERTISED` → `PHONE REQUESTED
-  sensor 23` → `ENERGY MODEL SENT`).
-- Whether battery SoC and capacity are available with sufficient quality on
-  this car; `AA_EV_CAP_WH` may be required. This branch does not add a
-  speculative IONIQ 5 consumption/charging profile.
-- Native wireless-AA and the separate cluster/preconditioning paths are **not**
-  validated by this receiver finding.
+Confirmed in the owner's car log:
 
-Until an owner test succeeds, the 260820 EV-model path remains in the
-experimental/“Try it anyway” tier. All hook swaps remain guarded and a mismatch
-leaves the shim inert.
+- `landmarks VALIDATED` and all five `HOOK INSTALLED` lines (3 GOT/vtable
+  classes, five slots), then `ARMED`;
+- `SENSOR 23 ADVERTISED in ServiceDiscoveryResponse`, sensor channel opened,
+  and `PHONE REQUESTED sensor 23 (VehicleEnergyModel) -> replied SUCCESS`;
+- 101 `ENERGY MODEL SENT` records before the session ended, with SoC read from
+  the car's CAN (60%, then 59%) and the configured 77,400 Wh capacity.
+
+Limits of this validation:
+
+- The car matched the **fallback** profile (`no cars.json entry for
+  CARTYPE=NE PVV=0x26`); an IONIQ 5 consumption/charging profile is still not
+  calibrated, and the charging curve was not sent (`curve=none`). Capacity came
+  from the user's `AA_EV_CAP_WH` setting, not from BMS measurement.
+- Native wireless Android Auto still refuses this build because the separate
+  AA helper/vbtd port is not included. Wired Android Auto was used.
+- Cluster turn-by-turn and preconditioning were disabled and are not validated
+  by this run.
+
+All hook swaps remain guarded and a mismatch leaves the shim inert. The
+260820 EV-model path remains opt-in until upstream chooses to mark it tested.

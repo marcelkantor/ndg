@@ -1,10 +1,15 @@
 # IONIQ 5 EU, S5W_L 260820 — community port notes
 
-Status: **EV-model receiver support added; first on-car validation pending**.
+Status: **EV-model validated on the owner's car on 2026-12-22**.
 Static analysis of the owner's dumped 260820 receiver found the same EV-shim
-layout and guard bytes as 260128, so `ev-model/arm.sh` now accepts its hash.
-Nothing in this directory is a claim that the full 260820 port is complete or
-that Maps has already received the model on this car.
+layout and guard bytes as 260128, so `ev-model/arm.sh` accepts its hash. The
+on-car log then confirmed all five hooks, discovery of sensor 23, the phone's
+request and repeated energy-model sends (101 models in one drive). See
+[`VALIDATION-2026-12-22.md`](VALIDATION-2026-12-22.md).
+
+This validates the EV-model path only. It is not a complete 260820 port:
+native wireless Android Auto, cluster turn-by-turn and preconditioning are
+separate paths, and calibrated IONIQ 5 consumption/charge data is not included.
 
 ## Target vehicle
 
@@ -42,8 +47,10 @@ in this repository.
      vtable slots and prologue guard bytes. Details are in
      [`receiver-260820-findings.md`](receiver-260820-findings.md); no rebuilt
      shim was required for the static finding.
-   - Remaining work: verify on the car, wired Android Auto first, with the
-     sensor-23 / energy-model log markers and a Maps screen check.
+   - Validated on the car: all five hooks installed; sensor 23 advertised and
+     requested; 101 energy models sent in one session. Wired Android Auto was
+     tested without a hub by unplugging the RAM-loaded NDG stick and reinserting
+     it afterwards to recover the log.
 2. **Car profile for IONIQ 5** — NDG's `ev-model/cars.json` currently has
    Inster and EV6 data, with the fallback using Inster physics. The IONIQ 5
    profile needs battery variants and sourced/measured parameters; these must

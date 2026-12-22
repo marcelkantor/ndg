@@ -65,7 +65,8 @@ logs; the guarded shim did not patch anything. NDG logs default to
 publicly.
 
 The static evidence is in [`receiver-260820-findings.md`](receiver-260820-findings.md).
-This file describes the first dynamic test; its result is not recorded yet.
+This file describes the test procedure. The first successful dynamic run is
+recorded in [`VALIDATION-2026-12-22.md`](VALIDATION-2026-12-22.md).
 
 ## IONIQ 5 with only one USB data port
 
