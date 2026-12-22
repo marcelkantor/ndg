@@ -1,9 +1,10 @@
 # IONIQ 5 EU, S5W_L 260820 — community port notes
 
-Status: **research / work in progress**. Nothing in this directory is a claim
-that the EV model already works on this firmware. The validated NDG build at the
-time this branch was opened targets 260128 and 260319; this branch is for the
-owner's European IONIQ 5 on the newer build.
+Status: **EV-model receiver support added; first on-car validation pending**.
+Static analysis of the owner's dumped 260820 receiver found the same EV-shim
+layout and guard bytes as 260128, so `ev-model/arm.sh` now accepts its hash.
+Nothing in this directory is a claim that the full 260820 port is complete or
+that Maps has already received the model on this car.
 
 ## Target vehicle
 
@@ -35,13 +36,14 @@ in this repository.
 
 1. **EV energy model on 260820** — highest priority, because the end goal is
    Google Maps range / charge-stop planning on the owner's car.
-   - `ev-model/arm.sh` currently accepts only three `libreceiver-lib.so`
-     fingerprints: 260128, 260319 and 240710.
-   - `ev_aa_model_shim.c` resolves exported symbols but also has firmware-specific
-     RVAs, GOT/vtable slots and prologue byte guards. Adding a hash to the shell
-     script is necessary but not sufficient.
-   - Work: identify the 260820 receiver layout, add a fail-closed firmware
-     profile, verify on the car with wired Android Auto first.
+   - `ev-model/arm.sh` now accepts the 260820 `libreceiver-lib.so` hash
+     `70e12aed…` in addition to 260128, 260319 and 240710.
+   - The dumped 260820 receiver has identical exported-symbol RVAs, GOT and
+     vtable slots and prologue guard bytes. Details are in
+     [`receiver-260820-findings.md`](receiver-260820-findings.md); no rebuilt
+     shim was required for the static finding.
+   - Remaining work: verify on the car, wired Android Auto first, with the
+     sensor-23 / energy-model log markers and a Maps screen check.
 2. **Car profile for IONIQ 5** — NDG's `ev-model/cars.json` currently has
    Inster and EV6 data, with the fallback using Inster physics. The IONIQ 5
    profile needs battery variants and sourced/measured parameters; these must
@@ -49,7 +51,7 @@ in this repository.
 3. Only after the above is understood: check the separate AA native/vbtd port
    announced by the upstream maintainer and avoid duplicating it.
 
-## First milestone
+## Milestone 1 (complete, static)
 
 Read the stock `libreceiver-lib.so` (`70e12aed…`) statically and determine
 whether the five EV-shim hook sites resolve to the same layouts. This is an
@@ -57,6 +59,10 @@ offline analysis on the owner's own unit; it does not modify the vehicle.
 
 The lookup must remain fail-closed: unknown hashes or changed guard bytes keep
 the shim inert. No CAN transmit is involved in the EV-model path.
+
+Result: every EV-shim RVA, GOT/vtable slot and guard byte is identical in the
+260820 receiver, so the change is deliberately the single extra hash rather
+than a new speculative offset table.
 
 Offline helper (owner's own copy only; do not commit the input binary):
 
