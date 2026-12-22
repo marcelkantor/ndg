@@ -45,6 +45,15 @@ no raw file was produced. See
 [`PRECONDITIONING-260820-FINDINGS.md`](PRECONDITIONING-260820-FINDINGS.md)
 for the measured sends and open hypotheses.
 
+The combined **v12** candidate bundles that diagnostic with two non-heating
+tests: `NSOUND_AUTO=1` (new develop N Sound, profile I5 turbo, moderate volume,
+`NSOUND_MIX=1` over any source) and `AA_NAVI_MUTE=1` (optional suppression of
+factory AppNavi frames that repeatedly overwrote ours; fail-closed if the
+navigation build is unknown). It is built offline as
+`test-build/NDG-260820-bundle-v12.zip`, SHA-256
+`15993df0a47cc82a97ab13001ffde02e4d8aef0969ea691b951a56ab578f7eeb`, and
+awaits deployment when the USB stick is next connected to the PC.
+
 ## Target vehicle
 
 | Field | Value |
