@@ -52,7 +52,7 @@ factory AppNavi frames that repeatedly overwrote ours; fail-closed if the
 navigation build is unknown). It is built offline as
 `test-build/NDG-260820-bundle-v12.zip`, SHA-256
 `15993df0a47cc82a97ab13001ffde02e4d8aef0969ea691b951a56ab578f7eeb`, and
-awaits deployment when the USB stick is next connected to the PC.
+is now deployed on the test stick (replacing v11; no v11 logs existed).
 
 ## Target vehicle
 
