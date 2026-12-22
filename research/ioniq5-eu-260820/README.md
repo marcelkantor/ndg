@@ -1,6 +1,6 @@
 # IONIQ 5 EU, S5W_L 260820 — community port notes
 
-Status: **EV-model and native wireless Android Auto validated on the owner's car on 2026-12-22**.
+Status: **EV-model, native wireless Android Auto and cluster/HUD turn-by-turn validated on the owner's car on 2026-12-22**.
 Static analysis of the owner's dumped 260820 receiver found the same EV-shim
 layout and guard bytes as 260128, so `ev-model/arm.sh` accepts its hash. The
 on-car log then confirmed all five hooks, discovery of sensor 23, the phone's
@@ -10,16 +10,19 @@ request and repeated energy-model sends (101 models in one drive). See
 The native wireless path was tested in a separate local assembly from the
 unmerged PR #13 helpers plus the 260820 fingerprint allowlists; see
 [`VALIDATION-WIRELESS-AA-2026-12-22.md`](VALIDATION-WIRELESS-AA-2026-12-22.md).
-It is not yet part of upstream `develop`. Cluster turn-by-turn, preconditioning
-and CarPlay were not tested. A community-calibrated 77.4 kWh IONIQ 5
+It is not yet part of upstream `develop`. Preconditioning and CarPlay were not
+tested. A community-calibrated 77.4 kWh IONIQ 5
 energy/charge profile is included; see [`IONIQ5-PROFILE.md`](IONIQ5-PROFILE.md)
 for its sources and limits.
 
-Next stage: the `aa-cluster-tbt` allowlist has been extended for the two
-260820 libraries after static verification of every shim landmark and byte
-guard — see [`cluster-tbt-260820-findings.md`](cluster-tbt-260820-findings.md).
-It is packaged as v6 for a first on-car cluster test; preconditioning remains
-off until that passes.
+The `aa-cluster-tbt` allowlist was extended for the two 260820 libraries after
+static verification of every shim landmark and byte guard — see
+[`cluster-tbt-260820-findings.md`](cluster-tbt-260820-findings.md). v6 passed
+on the car: the owner saw arrows on the head-up display, and the log shows
+283 accepted translated sends — see
+[`VALIDATION-CLUSTER-HUD-2026-12-22.md`](VALIDATION-CLUSTER-HUD-2026-12-22.md).
+This is the first confirmed CAN-TX feature on this car. Preconditioning
+remains off until the next staged test.
 
 The latest upstream `develop` CI artifact (`9d463f2`, build
 `v2026.12.18-43-g9d463f2`) is the base for the next offline candidate, v8.

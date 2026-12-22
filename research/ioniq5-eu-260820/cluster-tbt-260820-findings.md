@@ -48,8 +48,10 @@ and GOT/vtable slots were checked offline against the 260820 files.
 runtime guard logic need no rebuild. If any runtime check differed, the shim
 would still refuse to arm.
 
-Status: **static check passed; on-car validation pending**. The shim transmits
-to the instrument cluster only while Android Auto actively guides
-(`AA_CLUSTER_TBT=1`, `TRY_3D_CAN=1`). It has been tested upstream on IONIQ 6
-and EV6 (same 3D-High family), not yet on this IONIQ 5. Preconditioning uses
-the same receiver/follower plus separate CAN logic and is not enabled in v6.
+Status: **static check and on-car v6 validation passed**. The owner saw turn
+arrows on the head-up display; the logs show 7/7 hooks armed, the navigation
+channel opened, 147 rich active-guidance states received and 283 translated
+frames sent. See
+[`VALIDATION-CLUSTER-HUD-2026-12-22.md`](VALIDATION-CLUSTER-HUD-2026-12-22.md).
+Preconditioning uses the same receiver/follower plus separate CAN logic and
+is not enabled in v6.

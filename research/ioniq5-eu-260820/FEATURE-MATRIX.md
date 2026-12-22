@@ -12,13 +12,13 @@ different car is not treated as proof for this one.
 | CAN Explorer | receive-only decoder running | `RUN_can_explorer=1`; developer tools can expose more pages (`DEBUG_TOOLS=1`) |
 | EV-model profile | works as a sender; accuracy unverified | v5 log: `car=ioniq5-lr-77400 curve=ioniq5-lr-77400 len=2466`, live SoC from CAN; Maps showed battery info |
 | Native wireless Android Auto | **works on this car** | v5: SPP → Wi-Fi credentials → native TCP :5288, `session=wireless wl=connected`, twice in one run |
-| Cluster turn-by-turn (3D-High translation) | **static port done; on-car pending** | v6; every receiver/head-unit symbol, relocation and byte guard checked; upstream drove it on IONIQ 6 and EV6 |
-| Lane guidance / turn cards / destination / route state | enabled by the tested 3D-High defaults in CANService | need to verify on this cluster; they share the v6 receiver/follower |
+| Cluster turn-by-turn (3D-High translation) | **works on this car (v6)** | owner saw turn arrows on the head-up display; logs: all 7 hooks armed, 147 `0x8006`/147 `0x8007` states, 283 accepted translated CAN sends (`0x4CC`, `0x4E8`, `0x640`, `0x6E7`, `0x0C7`), cleared at route end. See `VALIDATION-CLUSTER-HUD-2026-12-22.md` |
+| Lane guidance / turn cards / destination / route state | sent successfully; visual fidelity not exhaustively checked | same receiver/follower; logs show lanes, TBT card/street/destination and route-state frames, plus re-asserts when factory navigation overwrote them |
 | HUD turn list (`AA_TBT_HUD_LIST`) | experimental, upstream default 0 | not enabled; only meaningful if the car has a windshield HUD; `AA_TBT_CARDS` is on by default and is the card the HUD mirrors |
 | Maps → battery preconditioning (`AA_PRECOND=1`) | **not yet enabled in v6** | same `aa_nav.so` landmark port is required; separate CAN logic. Upstream drove it on EV6 (heater started), untested on IONIQ 5. Next stage after v6 |
 | Manual preconditioning page | available once CAN TX tier is enabled | needs `TRY_UNTESTED=1` + `TRY_3D_CAN=1`; sends real battery-conditioning frames — staged test |
 | Approved CAN TX test page | available but not tested here | developer feature; upstream describes 3D-High translation as owner-tested on IONIQ 6/EV6. Keep off during port validation |
-| Mute factory navigation (`AA_NAVI_MUTE`) | not ported / off | helper knows older AppNavi builds (260319/260127); optional anti-flicker; no evidence the owner car's AppNavi is supported. Cluster should first be checked without it |
+| Mute factory navigation (`AA_NAVI_MUTE`) | not ported / off | v6 proved arrows work without it, although logs show factory frames repeatedly overwrote ours and CANService re-sent. Helper knows older AppNavi builds (260319/260127); optional anti-flicker, not yet matched to this car's navigation build |
 | N Sound | module starts; sound demo/tone generic | CAN-driven engine model is Inster-calibrated upstream. Need a separate IONIQ 5 mapping/calibration to be accurate; N Sound auto remains 0 |
 | Profile settings | generic feature; not exercised here | saved/applied separately; no firmware patch needed by design |
 | Screen snapshots | upstream experimental; not exercised | behind `DEBUG_TOOLS=1`; could be enabled for a diagnostic run |
