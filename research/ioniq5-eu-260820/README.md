@@ -9,7 +9,9 @@ request and repeated energy-model sends (101 models in one drive). See
 
 This validates the EV-model path only. It is not a complete 260820 port:
 native wireless Android Auto, cluster turn-by-turn and preconditioning are
-separate paths, and calibrated IONIQ 5 consumption/charge data is not included.
+separate paths. A community-calibrated 77.4 kWh IONIQ 5 energy/charge profile
+has since been added; see [`IONIQ5-PROFILE.md`](IONIQ5-PROFILE.md) for its
+sources and limits.
 
 ## Target vehicle
 
@@ -51,10 +53,12 @@ in this repository.
      requested; 101 energy models sent in one session. Wired Android Auto was
      tested without a hub by unplugging the RAM-loaded NDG stick and reinserting
      it afterwards to recover the log.
-2. **Car profile for IONIQ 5** — NDG's `ev-model/cars.json` currently has
-   Inster and EV6 data, with the fallback using Inster physics. The IONIQ 5
-   profile needs battery variants and sourced/measured parameters; these must
-   not be guessed. The `AA_EV_CAP_WH` setting is the initial override.
+2. **Car profile for IONIQ 5** — added `ioniq5-lr-77400` to
+   `ev-model/cars.json` using published Open-HMG community measurements for
+   the 77.4 kWh long-range pack: road load, a 235 kW DC curve with taper, and
+   NDG-compatible energy-model fields. It is explicitly unverified in NDG and
+   is biased to the published RWD dataset; see [`IONIQ5-PROFILE.md`](IONIQ5-PROFILE.md).
+   A rebuilt EV shim embedding this table awaits an on-car test.
 3. Only after the above is understood: check the separate AA native/vbtd port
    announced by the upstream maintainer and avoid duplicating it.
 

@@ -10,6 +10,11 @@ Result: **EV-model path validated on the car.** The user observed Google
 Maps receiving battery information, and the shim log confirms the full path.
 The logs were copied from the owner's USB stick and independently read back.
 
+At the time of this run `cars.json` had no IONIQ 5 entry. A later commit adds
+the community-calibrated `ioniq5-lr-77400` profile documented in
+[`IONIQ5-PROFILE.md`](IONIQ5-PROFILE.md); that rebuilt binary still needs its
+own on-car confirmation.
+
 ## Evidence from `ev_aa_model.log`
 
 Times are the car-log's `HH:MM:SS` (the first load was 2026-12-22 12:23:13):
