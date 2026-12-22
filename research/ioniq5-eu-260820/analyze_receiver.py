@@ -124,7 +124,13 @@ class Binary:
         return s
 
     def relocations_for(self, name: str) -> list[tuple[str, str, int, int]]:
-        """Return (section, type-name, r_offset, sym-index) for a symbol."""
+        """Return (section, type, r_offset, sym-index) for a GOT-like slot.
+
+        Only R_X86_64_GLOB_DAT (6) and R_X86_64_JUMP_SLOT (7) produce the
+        relocated function-pointer slots that the shim swaps. Other references
+        to the same symbol (for example a pointer in a vtable or read-only
+        data) are intentionally ignored.
+        """
         dynsym = self.elf.get_section_by_name(".dynsym")
         out: list[tuple[str, str, int, int]] = []
         for sec in self.elf.iter_sections():
@@ -135,7 +141,11 @@ class Binary:
                 continue
             for rel in sec.iter_relocations():
                 si = rel["r_info_sym"]
-                if si and dynsym.get_symbol(si).name == name:
+                if (
+                    si
+                    and rel["r_info_type"] in (6, 7)
+                    and dynsym.get_symbol(si).name == name
+                ):
                     out.append(
                         (
                             sec.name,
@@ -192,9 +202,10 @@ def main() -> int:
         vt_values: dict[str, int] = {}
         print("SensorSource vtable function pointers:")
         for k, off in VTABLE.items():
-            ptr = u64(b.raw, b.elf.address_to_offset(vt + off))
+            ptr = u64(b.at_vaddr(vt + off, 8), 0)
             vt_values[k] = ptr
-            print(f"  {k:10s} {ptr:#x}  (vtable+{off:#x})")
+            note = "" if ptr else "  NULL — wrong table layout or unresolved relocation"
+            print(f"  {k:10s} {ptr:#x}  (vtable+{off:#x}){note}")
 
         print("EV-shim byte guards (first bytes at resolved symbol):")
         checks = {
@@ -207,6 +218,9 @@ def main() -> int:
             "d1_d0_from_d0": vt_values["slot_d0"],
         }
         for k, addr in checks.items():
+            if not addr:
+                print(f"  {k:11s} skipped (no function pointer)")
+                continue
             n = len(KNOWN_260128_PROLOGUES["d1_d0" if k.endswith("from_d0") else k]) // 2
             got = b.at_vaddr(addr, n)
             known = KNOWN_260128_PROLOGUES["d1_d0" if k.endswith("from_d0") else k]
