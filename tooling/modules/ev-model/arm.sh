@@ -6,7 +6,8 @@
 # wireless AA (one projection process). Passive data: SoC from ndg_canrx's CAN decode (else session D-Bus /PhevInterface,
 # strictly validated); per-car battery/curve data from cars.json (compiled in). Never transmits, no MICOM.
 #
-# What the shim does once loaded (all validated against libreceiver-lib sha256 124796e1...; see ev_aa_model_shim.c):
+# What the shim does once loaded (validated against libreceiver-lib 260128 and, statically,
+# 260820 sha256 70e12aed...: identical symbol RVAs, GOT/vtable slots and guard bytes; see ev_aa_model_shim.c):
 #   swaps 5 pointers, each checked against its original value first, original kept, restorable:
 #     GOT SensorType_IsValid (accept type 23) | GOT handleSensorRequest (reply SUCCESS to type 23)
 #     SensorSource vtable addDiscoveryInfo (add 23 to the sensor set right before discovery is built)
@@ -31,7 +32,9 @@
 
 BIN="$NDG_CODE/bin"
 # libreceiver-lib.so: 260128, 260319, 240710 (community: an Ioniq 5 AU owner's binaries; every landmark validated, 5/5 hooks armed)
-EXP_RCV=124796e1c62220f62471d4ea8fb0372fdf90049aca698cd2284c594d26541718,0d71cefcd2b091c00cf6bc027c71b03552151ffa652bfef6d484534b94e5c563,4b676f817032513515967ed2dd308e811b737858b9ad180990fec70336e838dd
+# 260820 (70e12aed...; IONIQ 5 EU / Sportage MY21 260820): static analysis 2026-12-22 found every EV-shim RVA,
+# GOT/vtable slot and prologue guard identical to 260128; first on-car validation pending.
+EXP_RCV=124796e1c62220f62471d4ea8fb0372fdf90049aca698cd2284c594d26541718,0d71cefcd2b091c00cf6bc027c71b03552151ffa652bfef6d484534b94e5c563,4b676f817032513515967ed2dd308e811b737858b9ad180990fec70336e838dd,70e12aed5a5b5c450ad8498dd5fcf75b2946f5f82f0d52df0a1a9f1e2d6c5561
 SO=ev_aa_model.so
 CONF=/tmp/ev_aa_model.conf
 FIFO=/tmp/ev_aa_model.cmd
@@ -89,7 +92,7 @@ nprobe(){ [ -f "$(dirname "$0")/../android-auto/_aa_notice_probe.sh" ] && sh "$(
 nprobe "85-before-ev-inject"
 v1_cleanup
 got=$(sha256sum /app/lib/libreceiver-lib.so 2>/dev/null | cut -c1-64)
-case ",$EXP_RCV," in *",${got:-none},"*) true;; *) false;; esac && echo "  fingerprint OK  /app/lib/libreceiver-lib.so" >>"$L" || { mark "REFUSED: libreceiver-lib.so differs from the validated 260128/260319/240710 builds (got $got)"; finish 2; }
+case ",$EXP_RCV," in *",${got:-none},"*) true;; *) false;; esac && echo "  fingerprint OK  /app/lib/libreceiver-lib.so" >>"$L" || { mark "REFUSED: libreceiver-lib.so differs from the validated 260128/260319/240710/260820 builds (got $got)"; finish 2; }
 for f in ndg_inject "$SO"; do [ -f "$BIN/$f" ] || { mark "REFUSED: missing $BIN/$f"; finish 3; }; done
 W=${EV_AA_WAIT:-60}; i=0
 # 0.5 s polls: a wired phone can connect seconds after AppProjection starts; arm before that

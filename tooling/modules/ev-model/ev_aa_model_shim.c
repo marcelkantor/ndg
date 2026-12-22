@@ -1,7 +1,9 @@
 /*
  * ev_aa_model_shim.c  --  Android Auto EV VehicleEnergyModel injector (RAM-only)
  * ---------------------------------------------------------------------------
- * Hyundai Inster EV, Gen5W S5W_L firmware 260128, x86-64, glibc-2.25.
+ * Hyundai/Kia Gen5W S5W_L firmware 260128 (validated on car), x86-64, glibc-2.25.
+ * Also statically checked against 260820 libreceiver-lib.so 70e12aed...: all
+ * symbol RVAs, GOT/vtable slots and prologue guards below are identical.
  * Authorised research on the owner's own head unit.
  *
  * WHAT IT DOES
@@ -25,7 +27,8 @@
  *     vtbl  0x40a8f0 _ZTV12SensorSource[1]  ~SensorSource (D0)   0xe0b60   hk_d0
  *     vtbl  0x40a920 _ZTV12SensorSource[7]  SensorSource::addDiscoveryInfo 0xdad10 hk_adi
  *
- *   Why these slots (validated against libreceiver-lib sha256 124796e1...):
+ *   Why these slots (validated against libreceiver-lib 260128 124796e1...;
+ *   identical layout statically checked in 260820 70e12aed...):
  *     - handleSensorRequest has exactly ONE caller, SensorSource::routeMessage
  *       @0xe0117 `call ce680 <...@plt>` -> `jmp *0x4181e0`. Not virtual, not
  *       imported by any other DSO.
