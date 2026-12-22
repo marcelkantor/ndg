@@ -114,6 +114,14 @@ required for actual raw capture. It keeps `AA_PRECOND=1`,
 `AA_PRECOND_CONN=2`, `PRECOND_CONN=2`, `PRECOND_MIN=15`, `PRECOND_KM=0`.
 The expected files are `recordings/can/<time>/can_all.log*`.
 
+Owner report before the v11 run: the vehicle's EV settings **do contain the
+Battery conditioning mode option and it is switched ON**. This was reported
+verbally, not read from the raw CAN feedback. It removes "option missing or
+explicitly OFF" as the likely explanation and raises the importance of
+checking whether the car reports mode=2 in `0x25D` and whether the BMS acts on
+our frames (temperature/SoC conditions remain unknown). v11 has not yet been
+run at the time of this note.
+
 After a supervised READY test with the manual DC timer (full 15 min) and/or
 Maps to a charger, these raw frames can be checked against the upstream
 layout: `0x25D d5>>6` = battery condition mode, `0x25D d2×100 W` = heater
