@@ -1,0 +1,72 @@
+# Battery preconditioning on IONIQ 5 260820 — sender accepted, activation not observed
+
+Date: 2026-12-22. Evidence: local v8 run `logs/20261222-164633`
+(`test-results/v8-develop-20261222-164633` in the working tree; raw logs
+outside git).
+
+## What was actually tested
+
+`AA_PRECOND=0` in v8: the automatic Maps relay was disabled. The owner
+started two **manual** preconditioning timers from the NDG page:
+
+| Run | Timer | Main timer parameters | Actual result |
+|---|---|---|---|
+| 1 | 16:52:23 → 16:53:32 (69 s) | connector 3 "ultra", 15 km / 15 min | 0x4ED countdown + vendor invalid/cancel at stop |
+| 2 | 16:53:52 → 16:54:17 (25 s) | connector 3 "ultra", 15 km / 15 min | 0x4ED countdown + vendor invalid/cancel at stop |
+
+`PRECOND_20261222-165222.log` records 24 accepted D-Bus sends:
+
+- `0x558` source → **`0x4ED`** actual, 20 sends. Example countdown:
+  `[FF 00 00 00 00 0F 78 00]`; at cancel `[FF 00 00 00 00 FF FF 1F]`.
+- `0x227` source → **`0x0C7`** actual, 4 sends. Start was
+  `[FF 00 00 40 03 00 00 00]`; cancel `[FF 00 00 00 00 00 00 00]`.
+
+`CANTX_*.log` confirms the follower paused while the manual timer was active.
+The timer logs show the vendor cancel was transmitted at each stop.
+
+**Owner observation: no preconditioning appeared to run; no visible heater
+power rise was seen.** Thus this test confirms the NDG CAN sender and cancel
+logic, but **does not confirm BMS/heater activation on this car**.
+
+## Plausible reasons to test next (not yet proven conclusions)
+
+Upstream research in `features/power-charts/PRECONDITIONING.md` says the
+vehicle-side "Battery conditioning mode" must be ON and the BMS/VCU applies its
+own SoC/temperature rules. The logged CAN SoC was 56% and EV config showed
+15 °C; the car's Battery conditioning mode value was **not captured** in v8
+(`CAN_RECORD=0`), so it is unknown whether it was ON.
+
+Other differences between v8's timer and upstream's successful hand trials:
+
+- the timers used connector **3 (ultra)**. Upstream hand trials documented
+  for the 3D-High path used **2 (DC)**; connector 3 was not tested by hand
+  there;
+- the timers lasted only **69 s** and **25 s**. Upstream's Inster results put
+  heater-on about 60 s after arming; its timing on this Ioniq 5 is not known.
+  A 25 s run is too short to draw a conclusion, and the 69 s run was cancelled
+  close to that delay;
+- BMS enable conditions and whether this RWD trim has an active battery
+  heater are vehicle-side unknowns. No diagnostic trouble code / heater-power
+  feedback was decoded in v8.
+
+These are hypotheses, not a claim that the car lacks a heater. The earlier v8
+result must not be reported as “preconditioning worked”.
+
+## Diagnostic package v10
+
+Local `NDG-260820-precond-diag-v10.zip` (deployed to the stick after the v8
+logs were backed up):
+
+- sets `AA_PRECOND=0` (automatic Maps trigger paused for isolation),
+- `PRECOND_CONN=2`, `AA_PRECOND_CONN=2` (DC, matching the hand-tested path),
+- `PRECOND_MIN=15`, `PRECOND_KM=0` (full countdown),
+- `CAN_RECORD=1` so raw can0/can1/can2 traffic is preserved for checking the
+  vehicle feedback: mode in `0x25D` d5>>6, heater power `0x25D` d2 ×100 W,
+  indicator `0x2AD` d1 b4–5 (per upstream Ioniq 5 reverse engineering).
+
+Before/while testing verify the car's EV settings **Battery conditioning mode
+is ON**. Run the manual timer for the full 15 minutes while observing the NDG
+Preconditioning page/cluster; do not stop after one minute. At the end cancel,
+then collect both `logs/<time>/` and `recordings/can/<time>/can_all.log*`.
+Until that shows activation or decoded heater power, automatic preconditioning
+from Maps and claims of a working heater remain unverified.

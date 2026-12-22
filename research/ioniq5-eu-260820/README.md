@@ -31,12 +31,15 @@ N Sound/CANService changes. Our EV binary, PR #13 native AA/vbtd binaries and
 260820 allowlists are overlaid on it. The v8 on-car run confirmed wireless AA,
 the EV model and the translated turn-by-turn sender on the new base. It also
 recorded two **manual** preconditioning timer runs and their `0x0C7`/`0x4ED`
-frames; the logs prove the sender and cancel, not yet a BMS/heater response.
-See [`VALIDATION-DEVELOP-V8-2026-12-22.md`](VALIDATION-DEVELOP-V8-2026-12-22.md).
-The next staged package v9 is the same develop-based package with only
-`AA_PRECOND=1` added for an automatic Maps preconditioning test. It is now
-deployed on the test stick replacing v8; the v8 logs are backed up. ZIP
-SHA-256 `df8c2faf3813c09dbab5dd55e55b75483f9f20297b3047227d719888520c8a7d`.
+frames. The owner reports no visible preconditioning activation, so those
+logs prove only the sender/cancel, not yet a BMS/heater response. See
+[`VALIDATION-DEVELOP-V8-2026-12-22.md`](VALIDATION-DEVELOP-V8-2026-12-22.md)
+and [`PRECONDITIONING-260820-FINDINGS.md`](PRECONDITIONING-260820-FINDINGS.md).
+Automatic Maps relay remains paused. The **v10 diagnostic** package is now on
+the test stick: car setting Battery conditioning mode ON is required, DC
+connector 2, a full 15-minute manual timer, and `CAN_RECORD=1` to capture
+the vehicle's `0x25D`/`0x2AD` feedback. v9 (automatic Maps) was not tested
+and has been replaced pending the manual result.
 
 ## Target vehicle
 

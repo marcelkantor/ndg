@@ -75,6 +75,8 @@ vendor cancel. During the timers the follower logged
 This confirms the **manual CAN sender** works on the develop base. It does
 **not** by itself prove the BMS closed the heater contactor or raised battery
 temperature. Raw logs available here contain only sender-side confirmations,
-not a decoded heater-power or battery-temperature response. The owner should
-confirm whether a preconditioning icon/heater power appeared. Automatic
-Maps→preconditioning (`AA_PRECOND=1`) remains a separate test for v9.
+not a decoded heater-power or battery-temperature response. The owner reports
+**no visible preconditioning activation and no observed heater-power rise**
+during those timers. Therefore this run did not establish battery heating;
+see `PRECONDITIONING-260820-FINDINGS.md` for the follow-up diagnosis.
+Automatic Maps→preconditioning remains a separate, not yet validated stage.
