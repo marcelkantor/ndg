@@ -3,6 +3,8 @@
 Status: **community/unverified profile added to `ev-model/cars.json`**. The
 260820 receiver/hook path is validated on the car; this profile's prediction
 quality is not yet compared with real trips or charging sessions on this car.
+The owner confirmed on 2026-12-22 that the car is **RWD**, which matches the
+drivetrain bias of the published dataset used here.
 
 ## Attribution and inputs
 
@@ -29,7 +31,7 @@ and the 72–81 kWh capacity band. Values:
 |---|---:|---|
 | capacity | 77,400 Wh | long-range reference pack; user's car was set to the same value. Owner should confirm usable capacity for their battery; degraded packs differ. |
 | mass | 2,200 kg | Open-HMG IONIQ 5 model mass including driver/load. |
-| peak motor | 168 kW | long-range RWD default in Open-HMG; AWD is 239 kW and has extra losses. This is a significant unknown for an AWD car. |
+| peak motor | 168 kW | long-range RWD default in Open-HMG; owner confirmed this car is RWD. The EU RWD may be rated 160 kW; the small 8 kW difference in this parameter is not separately calibrated. |
 | road load | A=190 N, B=0, C=0.40 N/(m/s)² | fit on 81 highway stretches of a 2023 IONIQ 5 RWD; a little conservative. |
 | DC peak | 235 kW | peak of the referenced 800 V charge curve (charger-side). |
 | OBC | 10.9 kW | Open-HMG AC limit. |
