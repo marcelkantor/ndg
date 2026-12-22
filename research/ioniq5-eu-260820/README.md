@@ -58,6 +58,17 @@ offline analysis on the owner's own unit; it does not modify the vehicle.
 The lookup must remain fail-closed: unknown hashes or changed guard bytes keep
 the shim inert. No CAN transmit is involved in the EV-model path.
 
+Offline helper (owner's own copy only; do not commit the input binary):
+
+```sh
+python -m pip install pyelftools capstone
+python research/ioniq5-eu-260820/analyze_receiver.py /path/to/libreceiver-lib.so --disasm
+```
+
+It reports the dynamic symbol RVAs, PLT/GOT relocation offsets, SensorSource
+vtable entries and whether each known 260128 byte guard still matches. The
+input is never modified and no vendor code is copied into the repository.
+
 ## Safety
 
 This is an independent community branch, not a Hyundai/LG product and not an
