@@ -32,7 +32,8 @@ N Sound/CANService changes. Our EV binary, PR #13 native AA/vbtd binaries and
 first on-car run; see [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) for what each
 module needs. The next offline candidate v9 is the same develop-based package
 with only `AA_PRECOND=1` added for a staged preconditioning test; it is not
-deployed until v8 is confirmed.
+deployed until v8 is confirmed (ZIP SHA-256
+`b343431700e372999709bc66b8d6577ac6320eca286f444704574fc7311247c9`).
 
 ## Target vehicle
 
