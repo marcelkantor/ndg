@@ -28,8 +28,11 @@ The latest upstream `develop` CI artifact (`9d463f2`, build
 `v2026.12.18-43-g9d463f2`) is the base for the next offline candidate, v8.
 It is a newer tree than the release used by v5/v6 and includes the latest
 N Sound/CANService changes. Our EV binary, PR #13 native AA/vbtd binaries and
-260820 allowlists are overlaid on it. v8 has not been deployed or tested yet;
-see [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) for what each module needs.
+260820 allowlists are overlaid on it. v8 is now on the test stick awaiting its
+first on-car run; see [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) for what each
+module needs. The next offline candidate v9 is the same develop-based package
+with only `AA_PRECOND=1` added for a staged preconditioning test; it is not
+deployed until v8 is confirmed.
 
 ## Target vehicle
 
