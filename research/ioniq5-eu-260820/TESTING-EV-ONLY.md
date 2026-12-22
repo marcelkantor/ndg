@@ -66,3 +66,32 @@ publicly.
 
 The static evidence is in [`receiver-260820-findings.md`](receiver-260820-findings.md).
 This file describes the first dynamic test; its result is not recorded yet.
+
+## IONIQ 5 with only one USB data port
+
+You do not need a USB hub to test wired Android Auto. NDG runs from RAM, so
+the launcher stick can be removed after the EV shim is armed:
+
+1. Start the car in READY with the NDG stick inserted (best before connecting
+   the phone). Wait until NDG is up and the EV-model background arm has had
+   enough time to run (allow at least 30 seconds on a warm head unit; a cold
+   boot may need longer), or confirm from `logs/<time>/ev_aa_model.log` on a
+   PC that `HOOKS INSTALLED` / `ARMED` was written.
+2. Remove the NDG stick while the head unit remains on. This only stops stick
+   logging and CAN transmit; NDG and the already-injected EV shim continue
+   from RAM. Do not power-cycle the car.
+3. Connect the phone by USB cable to the now-free port. Android Auto should
+   use normal wired projection; the shim advertises sensor 23 once for this
+   connection.
+4. After the Maps check, while the same boot is still running, reinsert the
+   NDG stick. A re-plug starts a new log folder; `ev-model/arm.sh` detects
+   that the shim is already mapped and re-arms through its FIFO, copying the
+   in-RAM `/tmp/ev_aa_model.log` to the new folder. If the car is powered off
+   before this recovery step, that RAM log is lost.
+
+The first attempted test stick on 2026-12-22 had CRLF line endings in the
+modified `arm.sh` because it was copied from a Windows worktree with
+`core.autocrlf=true`. BusyBox did not execute it, so no EV-model folder or
+shim log existed. The corrected package is materialised from the LF Git blob;
+`.gitattributes` now forces LF for `*.sh` and `*.py`. The existing wireless-AA
+button is a separate path and still refuses 260820 in that package.
