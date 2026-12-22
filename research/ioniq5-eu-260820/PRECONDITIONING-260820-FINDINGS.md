@@ -70,3 +70,53 @@ Preconditioning page/cluster; do not stop after one minute. At the end cancel,
 then collect both `logs/<time>/` and `recordings/can/<time>/can_all.log*`.
 Until that shows activation or decoded heater power, automatic preconditioning
 from Maps and claims of a working heater remain unverified.
+
+## v10 on-car result — full DC timer still produced no visible activation
+
+Run: `logs/20261222-174350`, backed up locally outside git as
+`test-results/v10-precond-diag-20261222-174350/logs`.
+
+The owner's v10 run was much more conclusive than v8:
+
+- `precond.start.log` / `PRECOND_20261222-174802.log`: the first manual timer
+  started **17:48:02**, connector **2 (DC)**, **10 km / 10 min**. It ran to its
+  natural end at **17:58:03**, then handed back to the Maps relay without a
+  cancel (the running config had `AA_PRECOND=1`, set through the UI).
+- A second timer was started at 17:58:56: 15 km / 15 min, then re-targeted
+  ultra→DC while running; it was stopped at 17:59:09 and handed back to Maps.
+- Timer log: **121 accepted sends** = 3 × `0x227` and 118 × `0x558`, i.e.
+  0x0C7 status/connector and 0x4ED countdown (including the re-targets).
+- The **automatic Maps relay also worked as a transmitter**: it identified a
+  destination with the phone's charging-station field (350 kW), started with
+  status 2, sent a 5 km countdown in km/min, handled pause/resume and clear;
+  `CANTX` has 18 `precond-relay` sends (5 × `0x227` + 13 × `0x558`).
+  All returned `D-Bus method_return`.
+- The owner reports battery conditioning still did not start / no visible
+  preconditioning effect. Therefore a short timer or ultra connector alone
+  cannot explain the earlier negative result: even a full 10-minute DC run
+  produced no observed heating.
+
+No raw CAN was written in v10: `session.log` says
+`recording off (developer tools off; CAN_RECORD=1 waits for them)`.
+`hu_can_tx.log` is only the head unit's outgoing D-Bus traffic, not BMS
+feedback. Thus v10 still cannot distinguish:
+
+1. vehicle setting Battery conditioning mode not active / unavailable;
+2. BMS decision not to heat at the present SoC/temperature/conditions;
+3. the vehicle ignoring or not acting on these HU frames on this firmware;
+4. a genuine difference from the upstream-tested 3D-High cars.
+
+## v11 diagnostic — record the vehicle feedback
+
+`NDG-260820-precond-diag-v11.zip` is on the stick (replaces v10; v10 logs are
+backed up). It sets both **`DEBUG_TOOLS=1` and `CAN_RECORD=1`**, which is
+required for actual raw capture. It keeps `AA_PRECOND=1`,
+`AA_PRECOND_CONN=2`, `PRECOND_CONN=2`, `PRECOND_MIN=15`, `PRECOND_KM=0`.
+The expected files are `recordings/can/<time>/can_all.log*`.
+
+After a supervised READY test with the manual DC timer (full 15 min) and/or
+Maps to a charger, these raw frames can be checked against the upstream
+layout: `0x25D d5>>6` = battery condition mode, `0x25D d2×100 W` = heater
+power, `0x2AD d1 b4–5` = conditioning indicator. That is needed before
+deciding whether the problem is a vehicle setting, BMS decision, or the CAN
+request itself.

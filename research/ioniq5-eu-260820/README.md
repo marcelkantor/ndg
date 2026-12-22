@@ -35,11 +35,15 @@ frames. The owner reports no visible preconditioning activation, so those
 logs prove only the sender/cancel, not yet a BMS/heater response. See
 [`VALIDATION-DEVELOP-V8-2026-12-22.md`](VALIDATION-DEVELOP-V8-2026-12-22.md)
 and [`PRECONDITIONING-260820-FINDINGS.md`](PRECONDITIONING-260820-FINDINGS.md).
-Automatic Maps relay remains paused. The **v10 diagnostic** package is now on
-the test stick: car setting Battery conditioning mode ON is required, DC
-connector 2, a full 15-minute manual timer, and `CAN_RECORD=1` to capture
-the vehicle's `0x25D`/`0x2AD` feedback. v9 (automatic Maps) was not tested
-and has been replaced pending the manual result.
+The v10 run then exercised a **full 10-minute DC timer** and the automatic
+Maps relay (18 accepted frames from the relay). Still no visible preconditioning
+activation was reported. That rules out a short timer as the sole explanation.
+The **v11 diagnostic** package is now on the test stick with both
+`DEBUG_TOOLS=1` and `CAN_RECORD=1` so it actually writes raw CAN for checking
+`0x25D`/`0x2AD` feedback. v10 had `CAN_RECORD=1` but developer tools off, so
+no raw file was produced. See
+[`PRECONDITIONING-260820-FINDINGS.md`](PRECONDITIONING-260820-FINDINGS.md)
+for the measured sends and open hypotheses.
 
 ## Target vehicle
 
