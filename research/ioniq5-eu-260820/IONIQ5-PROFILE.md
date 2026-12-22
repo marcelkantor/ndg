@@ -1,10 +1,13 @@
 # IONIQ 5 long-range energy profile for NDG EV-model
 
-Status: **community/unverified profile added to `ev-model/cars.json`**. The
-260820 receiver/hook path is validated on the car; this profile's prediction
-quality is not yet compared with real trips or charging sessions on this car.
-The owner confirmed on 2026-12-22 that the car is **RWD**, which matches the
-drivetrain bias of the published dataset used here.
+Status: **community/unverified profile added to `ev-model/cars.json`;
+selected and transmitted on the car, prediction accuracy not yet measured**.
+On 2026-12-22 the live log confirmed `CARTYPE=NE` selects this variant,
+`charging curve SENT`, and a 2,466-byte energy-model frame was sent over
+wireless Android Auto. The owner also confirmed that the car is **RWD**,
+which matches the drivetrain bias of the published dataset used here. Actual
+trip consumption, usable capacity and charge-stop predictions have not yet
+been compared with measured trips/charging sessions.
 
 ## Attribution and inputs
 

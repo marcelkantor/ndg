@@ -1,17 +1,19 @@
 # IONIQ 5 EU, S5W_L 260820 — community port notes
 
-Status: **EV-model validated on the owner's car on 2026-12-22**.
+Status: **EV-model and native wireless Android Auto validated on the owner's car on 2026-12-22**.
 Static analysis of the owner's dumped 260820 receiver found the same EV-shim
 layout and guard bytes as 260128, so `ev-model/arm.sh` accepts its hash. The
 on-car log then confirmed all five hooks, discovery of sensor 23, the phone's
 request and repeated energy-model sends (101 models in one drive). See
 [`VALIDATION-2026-12-22.md`](VALIDATION-2026-12-22.md).
 
-This validates the EV-model path only. It is not a complete 260820 port:
-native wireless Android Auto, cluster turn-by-turn and preconditioning are
-separate paths. A community-calibrated 77.4 kWh IONIQ 5 energy/charge profile
-has since been added; see [`IONIQ5-PROFILE.md`](IONIQ5-PROFILE.md) for its
-sources and limits.
+The native wireless path was tested in a separate local assembly from the
+unmerged PR #13 helpers plus the 260820 fingerprint allowlists; see
+[`VALIDATION-WIRELESS-AA-2026-12-22.md`](VALIDATION-WIRELESS-AA-2026-12-22.md).
+It is not yet part of upstream `develop`. Cluster turn-by-turn, preconditioning
+and CarPlay were not tested. A community-calibrated 77.4 kWh IONIQ 5
+energy/charge profile is included; see [`IONIQ5-PROFILE.md`](IONIQ5-PROFILE.md)
+for its sources and limits.
 
 ## Target vehicle
 
@@ -59,8 +61,11 @@ in this repository.
    NDG-compatible energy-model fields. It is explicitly unverified in NDG and
    is biased to the published RWD dataset; see [`IONIQ5-PROFILE.md`](IONIQ5-PROFILE.md).
    A rebuilt EV shim embedding this table awaits an on-car test.
-3. Only after the above is understood: check the separate AA native/vbtd port
-   announced by the upstream maintainer and avoid duplicating it.
+3. **Native wireless Android Auto** — validated on the owner's car with the
+   community PR #13 native/vbtd binaries compiled for the identical 260820
+   image and the 260820 hashes added to both vbtd allowlists (`EXP_VBT` and
+   `PROJ_VBT_HASHES`). This is an experimental local artifact, not merged
+   upstream. Track upstream's own runtime-table port before rebasing.
 
 ## Milestone 1 (complete, static)
 
