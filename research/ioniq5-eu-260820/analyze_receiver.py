@@ -60,7 +60,7 @@ VTABLE = {
 # First bytes checked by resolve_and_validate() in ev_aa_model_shim.c for the
 # original 260128 profile. Used only to report "same bytes" or "differs here".
 KNOWN_260128_PROLOGUES = {
-    "hsr": "4155415448554889f5534889fb4881ec58",
+    "hsr": "41554154554889f5534889fb4881ec58",
     "adi": "4157415641554154554889fd534889f3",
     "isvalid": (
         "4883ec1883ef0164488b042528000000488944240831c083ff15"
@@ -156,6 +156,35 @@ class Binary:
                     )
         return out
 
+    def relocation_values(self) -> dict[int, tuple[int, str, int, str]]:
+        """Resolve R_X86_64_RELATIVE/64 targets in a read-only file view.
+
+        Vtable function pointers are mostly filled by .rela.dyn entries; the
+        file bytes can be zero before relocation. Return
+        r_offset -> (value at load, section, type, symbol name).
+        """
+        dynsym = self.elf.get_section_by_name(".dynsym")
+        out: dict[int, tuple[int, str, int, str]] = {}
+        for sec in self.elf.iter_sections():
+            if not isinstance(sec, RelocationSection):
+                continue
+            for rel in sec.iter_relocations():
+                typ = rel["r_info_type"]
+                if typ not in (1, 6, 7, 8):  # R_X86_64_64, GLOB_DAT, JUMP_SLOT, RELATIVE
+                    continue
+                addend = rel["r_addend"]
+                sym_name = ""
+                sym_value = 0
+                si = rel["r_info_sym"]
+                if si and dynsym is not None:
+                    sym = dynsym.get_symbol(si)
+                    sym_name = sym.name
+                    if sym["st_shndx"] != "SHN_UNDEF":
+                        sym_value = sym["st_value"]
+                # For local/defined symbols S+A; for RELATIVE it is B+A.
+                out[rel["r_offset"]] = (sym_value + addend, sec.name, typ, sym_name)
+        return out
+
 
 def hexs(b: bytes) -> str:
     return b.hex()
@@ -184,7 +213,7 @@ def main() -> int:
         sym_addr = {k: b.symbol(n)["st_value"] for k, n in SYMS.items()}
         reloc_matches = {k: b.relocations_for(n) for k, n in RELOC_SYMS.items()}
 
-        print(f"file: {args.binary}")
+        print(f"file: {args.binary.name}")
         print(f"sha256: {b.sha256}")
         print(f"size: {len(b.raw)}")
         print("resolved dynamic symbols (RVA / absolute vaddr):")
@@ -200,12 +229,21 @@ def main() -> int:
 
         vt = sym_addr["vtbl"]
         vt_values: dict[str, int] = {}
+        rela = b.relocation_values()
         print("SensorSource vtable function pointers:")
         for k, off in VTABLE.items():
-            ptr = u64(b.at_vaddr(vt + off, 8), 0)
+            addr = vt + off
+            raw = u64(b.at_vaddr(addr, 8), 0)
+            rel = rela.get(addr)
+            if raw or rel is None:
+                ptr = raw
+                source = "stored in file"
+            else:
+                ptr = rel[0]
+                source = f"from {rel[1]} type={rel[2]} sym={rel[3] or '<relative>'}"
             vt_values[k] = ptr
-            note = "" if ptr else "  NULL — wrong table layout or unresolved relocation"
-            print(f"  {k:10s} {ptr:#x}  (vtable+{off:#x}){note}")
+            note = "" if ptr else "  NULL — wrong table layout"
+            print(f"  {k:10s} {ptr:#x}  (vtable+{off:#x}; {source}){note}")
 
         print("EV-shim byte guards (first bytes at resolved symbol):")
         checks = {
