@@ -23,8 +23,12 @@
 . "$(dirname "$0")/../_common.sh"
 BIN="$NDG_CODE/bin"; SO=aa_nav.so
 # 260128, 260319, 240710 (community: an Ioniq 5 AU owner's binaries; every landmark validated, 7/7 hooks armed)
-EXP_RCV=124796e1c62220f62471d4ea8fb0372fdf90049aca698cd2284c594d26541718,0d71cefcd2b091c00cf6bc027c71b03552151ffa652bfef6d484534b94e5c563,4b676f817032513515967ed2dd308e811b737858b9ad180990fec70336e838dd
-EXP_LHU=11048155923138422fa3028017172761d6b40810d344d697e87669336ec95267,59c31ae0359a8720e75afc3ee3037c3c18f15ffba71347fb46dd5d9691726865,791a6321ad200be2019906a19170869a676e7067c9402cb7a14b7cca6f1b02aa
+# 260820 (owner IONIQ 5 EU / Sportage 260820 image): the eight exported receiver symbols and the
+# liblinux-head-unit symbols/guards used by aa_nav_shim.c are at identical RVAs; GOT/vtable
+# relocations and all byte guards were checked statically against the dumped owner binaries.
+# On-car validation pending.
+EXP_RCV=124796e1c62220f62471d4ea8fb0372fdf90049aca698cd2284c594d26541718,0d71cefcd2b091c00cf6bc027c71b03552151ffa652bfef6d484534b94e5c563,4b676f817032513515967ed2dd308e811b737858b9ad180990fec70336e838dd,70e12aed5a5b5c450ad8498dd5fcf75b2946f5f82f0d52df0a1a9f1e2d6c5561
+EXP_LHU=11048155923138422fa3028017172761d6b40810d344d697e87669336ec95267,59c31ae0359a8720e75afc3ee3037c3c18f15ffba71347fb46dd5d9691726865,791a6321ad200be2019906a19170869a676e7067c9402cb7a14b7cca6f1b02aa,8ede4130ca78f39002bb9ef2819f2bda34e6e6778ddf77213b1c408785a93348
 SLOG=/tmp/aa_nav.log; FIFO=/tmp/aa_nav.cmd; REC=/tmp/.ndg_aa_nav.json; CONF=/tmp/aa_nav.conf
 pidof1(){ for p in $(pidof "$1" 2>/dev/null); do echo "$p"; return; done; }
 mark(){ echo "### $*" >>"$L"; printf '%s %s\n' "$(ts)" "$*" > /tmp/.ndg_aa_tbt_status 2>/dev/null; }
@@ -66,7 +70,7 @@ grep -q '^AA_CLUSTER_TBT=1' /tmp/.ndg_settings.conf 2>/dev/null || grep -q '^AA_
   || { mark "REFUSED: neither AA_CLUSTER_TBT=1 nor AA_PRECOND=1/2 (hub > Android Auto)"; finish 2; }
 for pair in "libreceiver-lib.so $EXP_RCV" "liblinux-head-unit.so $EXP_LHU"; do set -- $pair
   got=$(sha256sum "/app/lib/$1" 2>/dev/null | cut -c1-64)
-  case ",$2," in *",${got:-none},"*) true;; *) false;; esac && echo "  fingerprint OK  /app/lib/$1" >>"$L" || { mark "REFUSED: /app/lib/$1 differs from the validated 260128/260319/240710 builds (got $got)"; finish 2; }; done
+  case ",$2," in *",${got:-none},"*) true;; *) false;; esac && echo "  fingerprint OK  /app/lib/$1" >>"$L" || { mark "REFUSED: /app/lib/$1 differs from the validated 260128/260319/240710/260820 builds (got $got)"; finish 2; }; done
 for f in ndg_inject "$SO" CANService; do [ -f "$BIN/$f" ] || { mark "REFUSED: missing $BIN/$f"; finish 3; }; done
 W=${AA_NAV_WAIT:-60}; i=0
 # 0.5 s polls: a wired phone can connect seconds after AppProjection starts; arm before that

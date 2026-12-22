@@ -15,6 +15,12 @@ and CarPlay were not tested. A community-calibrated 77.4 kWh IONIQ 5
 energy/charge profile is included; see [`IONIQ5-PROFILE.md`](IONIQ5-PROFILE.md)
 for its sources and limits.
 
+Next stage: the `aa-cluster-tbt` allowlist has been extended for the two
+260820 libraries after static verification of every shim landmark and byte
+guard — see [`cluster-tbt-260820-findings.md`](cluster-tbt-260820-findings.md).
+It is packaged as v6 for a first on-car cluster test; preconditioning remains
+off until that passes.
+
 ## Target vehicle
 
 | Field | Value |
