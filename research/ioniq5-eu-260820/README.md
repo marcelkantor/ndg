@@ -33,10 +33,10 @@ the EV model and the translated turn-by-turn sender on the new base. It also
 recorded two **manual** preconditioning timer runs and their `0x0C7`/`0x4ED`
 frames; the logs prove the sender and cancel, not yet a BMS/heater response.
 See [`VALIDATION-DEVELOP-V8-2026-12-22.md`](VALIDATION-DEVELOP-V8-2026-12-22.md).
-The next offline candidate v9 is the same develop-based package with only
-`AA_PRECOND=1` added for a staged automatic Maps preconditioning test
-(ZIP SHA-256
-`b343431700e372999709bc66b8d6577ac6320eca286f444704574fc7311247c9`).
+The next staged package v9 is the same develop-based package with only
+`AA_PRECOND=1` added for an automatic Maps preconditioning test. It is now
+deployed on the test stick replacing v8; the v8 logs are backed up. ZIP
+SHA-256 `df8c2faf3813c09dbab5dd55e55b75483f9f20297b3047227d719888520c8a7d`.
 
 ## Target vehicle
 
