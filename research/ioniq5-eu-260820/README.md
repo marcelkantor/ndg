@@ -28,11 +28,14 @@ The latest upstream `develop` CI artifact (`9d463f2`, build
 `v2026.12.18-43-g9d463f2`) is the base for the next offline candidate, v8.
 It is a newer tree than the release used by v5/v6 and includes the latest
 N Sound/CANService changes. Our EV binary, PR #13 native AA/vbtd binaries and
-260820 allowlists are overlaid on it. v8 is now on the test stick awaiting its
-first on-car run; see [`FEATURE-MATRIX.md`](FEATURE-MATRIX.md) for what each
-module needs. The next offline candidate v9 is the same develop-based package
-with only `AA_PRECOND=1` added for a staged preconditioning test; it is not
-deployed until v8 is confirmed (ZIP SHA-256
+260820 allowlists are overlaid on it. The v8 on-car run confirmed wireless AA,
+the EV model and the translated turn-by-turn sender on the new base. It also
+recorded two **manual** preconditioning timer runs and their `0x0C7`/`0x4ED`
+frames; the logs prove the sender and cancel, not yet a BMS/heater response.
+See [`VALIDATION-DEVELOP-V8-2026-12-22.md`](VALIDATION-DEVELOP-V8-2026-12-22.md).
+The next offline candidate v9 is the same develop-based package with only
+`AA_PRECOND=1` added for a staged automatic Maps preconditioning test
+(ZIP SHA-256
 `b343431700e372999709bc66b8d6577ac6320eca286f444704574fc7311247c9`).
 
 ## Target vehicle
