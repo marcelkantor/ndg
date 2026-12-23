@@ -1,6 +1,9 @@
 # IONIQ 5 EU, S5W_L 260820 — community port notes
 
-Status: **EV-model, native wireless Android Auto and cluster/HUD turn-by-turn validated on the owner's car on 2026-12-22**.
+Status (2026-12-23, v12): **EV-model, native wireless AA, HUD turn-by-turn,
+N Sound audio and manual DC battery preconditioning all validated on the
+owner's car**. Raw CAN proved the preconditioning heater at 4.0–4.8 kW; N Sound
+worked but our `NSOUND_MIX=1` incorrectly muted other audio, corrected in v13.
 Static analysis of the owner's dumped 260820 receiver found the same EV-shim
 layout and guard bytes as 260128, so `ev-model/arm.sh` accepts its hash. The
 on-car log then confirmed all five hooks, discovery of sensor 23, the phone's
@@ -10,8 +13,8 @@ request and repeated energy-model sends (101 models in one drive). See
 The native wireless path was tested in a separate local assembly from the
 unmerged PR #13 helpers plus the 260820 fingerprint allowlists; see
 [`VALIDATION-WIRELESS-AA-2026-12-22.md`](VALIDATION-WIRELESS-AA-2026-12-22.md).
-It is not yet part of upstream `develop`. Preconditioning and CarPlay were not
-tested. A community-calibrated 77.4 kWh IONIQ 5
+It is not yet part of upstream `develop`. CarPlay was not tested. Manual DC
+preconditioning is confirmed below. A community-calibrated 77.4 kWh IONIQ 5
 energy/charge profile is included; see [`IONIQ5-PROFILE.md`](IONIQ5-PROFILE.md)
 for its sources and limits.
 
@@ -21,8 +24,8 @@ static verification of every shim landmark and byte guard — see
 on the car: the owner saw arrows on the head-up display, and the log shows
 283 accepted translated sends — see
 [`VALIDATION-CLUSTER-HUD-2026-12-22.md`](VALIDATION-CLUSTER-HUD-2026-12-22.md).
-This is the first confirmed CAN-TX feature on this car. Preconditioning
-remains off until the next staged test.
+This is the first confirmed CAN-TX feature on this car. Manual DC
+preconditioning was later confirmed in v12 by the raw heater-power feedback.
 
 The latest upstream `develop` CI artifact (`9d463f2`, build
 `v2026.12.18-43-g9d463f2`) is the base for the next offline candidate, v8.
@@ -53,6 +56,33 @@ navigation build is unknown). It is built offline as
 `test-build/NDG-260820-bundle-v12.zip`, SHA-256
 `15993df0a47cc82a97ab13001ffde02e4d8aef0969ea691b951a56ab578f7eeb`, and
 is now deployed on the test stick (replacing v11; no v11 logs existed).
+
+### v12 results and v13 audio fix
+
+The combined v12 run on 2026-12-23 validated all three domains:
+
+- **Manual DC preconditioning works:** raw can0 `0x25D` showed mode 2,
+  heater power rising from 0 to **4.6 kW about 66 s** after the DC timer
+  started, **4.0–4.8 kW** for about **161 s**, then 0 at the cancel;
+  `0x2AD` indicator went 0 → 1 → 0. The timer sent 47 accepted frames.
+  This supersedes the earlier negative observations. Automatic Maps-to-charger
+  activation still needs a run whose destination really is a charger.
+- **N Sound works:** the develop binary produced profile 3 audio, but v12's
+  `NSOUND_MIX=1` opened the navigation overlay (`SetAudioMixingCHChange
+  [01 01]`, output `navi_mixer`), which muted radio/streaming. Upstream's own
+  code says both overlay channels behave like voice prompts and makes
+  `NSOUND_MIX=0` (main media mixer) the default. v13 sets 0, auto=1,
+  volume=80; other audio must be retested with streaming/music, not FM alone.
+- **Arrows/HUD still worked.** `AA_NAVI_MUTE=1` itself was inert: the helper
+  refused this AppNavi build-id `0c093096…` (`LANDMARK FAIL … NOTHING hooked`)
+  and later refused because AppNavi was restarting. v13 sets it back to 0.
+
+Full raw evidence is in
+[`VALIDATION-V12-20261223.md`](VALIDATION-V12-20261223.md).
+The current v13 test package is `NDG-260820-audiofix-v13.zip`, SHA-256
+`3b5212da204dc6f984d209cfda73fbaa615e3c0a06d59d6f0aab740d874c92d7`,
+deployed on the stick. It also leaves the automatic Maps preconditioning relay
+enabled with DC connector 2 and raw CAN recording.
 
 ## Target vehicle
 

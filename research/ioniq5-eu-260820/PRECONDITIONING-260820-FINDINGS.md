@@ -1,5 +1,13 @@
 # Battery preconditioning on IONIQ 5 260820 — sender accepted, activation not observed
 
+> **Update 2026-12-23 — v12 supersedes the negative conclusion for the manual
+> DC path.** Raw CAN from `logs/20261223-114415` shows heater power
+> 4.0–4.8 kW for about 161 s after the manual DC timer, conditioning mode 2
+> and indicator `0x2AD` changing 0→1→0. The owner confirms DC preconditioning
+> works. Automatic Maps-to-charger triggering still needs its own positive
+> run (the later v12 route was not to a charger). See
+> [`VALIDATION-V12-20261223.md`](VALIDATION-V12-20261223.md).
+
 Date: 2026-12-22. Evidence: local v8 run `logs/20261222-164633`
 (`test-results/v8-develop-20261222-164633` in the working tree; raw logs
 outside git).
