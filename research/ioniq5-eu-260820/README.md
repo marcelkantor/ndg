@@ -115,6 +115,10 @@ The test stick was replaced with the clean everyday package
 settings retained. The v13 logs were backed up first. The default branch of
 the fork (`main`) now starts with a plain-language Polish installation guide
 from stock through ERIS to NDG; technical material stays on this branch.
+The daily ZIP is published in the fork release
+<https://github.com/marcelkantor/ndg/releases/tag/ioniq5-260820-daily-v14>.
+Progress was reported upstream in
+<https://github.com/cohaolain/ndg/pull/13#issuecomment-8005091135>.
 
 ## Target vehicle
 
