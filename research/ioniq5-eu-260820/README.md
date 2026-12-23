@@ -105,6 +105,17 @@ See [`VALIDATION-V13-20261223.md`](VALIDATION-V13-20261223.md). HUD arrows and
 wireless AA/EV remained active; `AA_NAVI_MUTE` was not responsible (helper
 does not know this AppNavi build). Those are the applicable daily-use functions.
 
+### Daily package v14
+
+The test stick was replaced with the clean everyday package
+`NDG-260820-daily-v14.zip`, SHA-256
+`6bbe514923d933b0e1077ca72dbc28958774b8a1cfc6305544738d20361e8409`:
+`DEBUG_TOOLS=0`, `CAN_RECORD=0`, `NSOUND_AUTO=0` (manual start only),
+`NSOUND_MIX=0`, `NSOUND_VOL=80`, `AA_NAVI_MUTE=0`, with EV/AA/HUD/preconditioning
+settings retained. The v13 logs were backed up first. The default branch of
+the fork (`main`) now starts with a plain-language Polish installation guide
+from stock through ERIS to NDG; technical material stays on this branch.
+
 ## Target vehicle
 
 | Field | Value |
