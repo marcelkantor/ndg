@@ -1,9 +1,11 @@
 # IONIQ 5 EU, S5W_L 260820 — community port notes
 
-Status (2026-12-23, v12): **EV-model, native wireless AA, HUD turn-by-turn,
-N Sound audio and manual DC battery preconditioning all validated on the
-owner's car**. Raw CAN proved the preconditioning heater at 4.0–4.8 kW; N Sound
-worked but our `NSOUND_MIX=1` incorrectly muted other audio, corrected in v13.
+Status (2026-12-23, v13): **EV-model, native wireless AA, HUD turn-by-turn,
+N Sound with AA/Bluetooth music and BOTH manual DC and automatic Maps-to-charger
+battery preconditioning validated on the owner's car.** Raw CAN proved the
+conditioning mode and heater power for both preconditioning paths. N Sound's
+v12 overlay muting was our wrong `NSOUND_MIX=1`; v13 media mix works with
+streaming, while FM radio (separate tuner path) does not carry the synth.
 Static analysis of the owner's dumped 260820 receiver found the same EV-shim
 layout and guard bytes as 260128, so `ev-model/arm.sh` accepts its hash. The
 on-car log then confirmed all five hooks, discovery of sensor 23, the phone's
@@ -83,6 +85,25 @@ The current v13 test package is `NDG-260820-audiofix-v13.zip`, SHA-256
 `3b5212da204dc6f984d209cfda73fbaa615e3c0a06d59d6f0aab740d874c92d7`,
 deployed on the stick. It also leaves the automatic Maps preconditioning relay
 enabled with DC connector 2 and raw CAN recording.
+
+### v13 final result (2026-12-23)
+
+The v13 on-car run closed both open questions:
+
+- **N Sound:** works together with AA Music/streaming; logs show
+  `dev=main_mixer`, profile3 volume80, no overlay channel. It does not play
+  under FM radio (hardware tuner path) — the owner accepts that, and radio
+  itself is no longer muted.
+- **Automatic Maps preconditioning:** a Maps route to a 350 kW charger made the
+  relay send 28 accepted frames (3×`0x227`→`0x0C7`, 25×`0x558`→`0x4ED`).
+  Raw CAN then showed mode2, heater **4.1–4.7 kW for ~58 s**, first 4.5 kW
+  ~68 s after GO, returning to 0 W **~0.44 s after route cancel/hold**;
+  `0x2AD` indicator 0x10→0x00. The relay chose connector3 (ultra) from the
+  phone's 350 kW charger field. Both start and off are confirmed.
+
+See [`VALIDATION-V13-20261223.md`](VALIDATION-V13-20261223.md). HUD arrows and
+wireless AA/EV remained active; `AA_NAVI_MUTE` was not responsible (helper
+does not know this AppNavi build). Those are the applicable daily-use functions.
 
 ## Target vehicle
 
