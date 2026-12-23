@@ -122,6 +122,19 @@ Progress was reported upstream as issue #20
 report was moved to an open issue. Earlier details remain at
 <https://github.com/cohaolain/ndg/pull/13#issuecomment-8005091135>.
 
+### v15 — verified status labels in the hub
+
+The stick now carries `NDG-260820-daily-v15.zip`, SHA-256
+`58f1c18c5398cfaa705257eadf021c877bcf5653a17f92af5cf4b3cb41967adf`.
+Runtime settings are identical to v14 (`NSOUND_AUTO=0`, `DEBUG_TOOLS=0`,
+`CAN_RECORD=0`; EV/AA/HUD/preconditioning on). The only source change is in
+`modules/core/_support.sh`: **only for `CARTYPE=NE` with firmware containing
+260820**, the verified modules `android-auto`, `ev-model`, `aa-cluster-tbt`,
+`precond` and `n-sound` are reported as `ok` with fork-specific notes, and the
+firmware tier is shown as validated. Other tiers (dash, profile, carplay,
+can-tx, power-widget) stay unchanged; other vehicle/firmware combinations are
+unaffected. See [`STATUS-LABELS-v15.md`](STATUS-LABELS-v15.md).
+
 ## Target vehicle
 
 | Field | Value |
