@@ -1,5 +1,7 @@
 # IONIQ 5 EU 260820 — NDG krok po kroku
 
+🇬🇧 **[Read this guide in English](README.en.md)**
+
 **Od fabrycznego auta, przez ERIS, do w pełni działającego NDG.**
 
 Ten fork to sprawdzona na realnym aucie wersja [NDG](https://github.com/cohaolain/ndg) dla **Hyundai IONIQ 5, wersja europejska, RWD, Long Range 77,4 kWh**, z głowicą **`NEAE.S5BLC.AEU`** i oprogramowaniem **`NE_E.EUR.S5W_L.001.001.260820`**. Jeśli masz inną wersję, inny rocznik lub inne auto — **zatrzymaj się tutaj**. Nie instaluj tej paczki „na próbę”.
