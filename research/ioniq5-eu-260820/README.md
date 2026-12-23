@@ -117,7 +117,9 @@ the fork (`main`) now starts with a plain-language Polish installation guide
 from stock through ERIS to NDG; technical material stays on this branch.
 The daily ZIP is published in the fork release
 <https://github.com/marcelkantor/ndg/releases/tag/ioniq5-260820-daily-v14>.
-Progress was reported upstream in
+Progress was reported upstream as issue #20
+(<https://github.com/cohaolain/ndg/issues/20>); PR #13 is closed, so the
+report was moved to an open issue. Earlier details remain at
 <https://github.com/cohaolain/ndg/pull/13#issuecomment-8005091135>.
 
 ## Target vehicle
