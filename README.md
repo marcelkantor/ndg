@@ -32,13 +32,6 @@ Wersja daily ma wyłączone narzędzia deweloperskie i zapis diagnostyczny. N So
 4. Potrzebujesz: parkingu, działającego auta z zasilaniem, komputera z rozpakowaniem ZIP, **dwóch czystych nośników USB** (FAT32 lub exFAT). Jeden na ERIS, drugi na NDG — może być ten sam po wgraniu ERIS, ale dla laika osobne są bezpieczniejsze.
 5. Używaj **portu danych USB** w aucie, nie tylko ładowania.
 
-### Co z NoDis?
-
-W publicznych, oficjalnych materiałach ERIS, NDG i Gen5W Quick Check **nie ma jailbreaka o nazwie „NoDis”** dla tej głowicy i nie zgaduję jego poleceń. Ten poradnik prowadzi od auta bez modyfikacji przez jedyną zweryfikowaną na Twojej głowicy drogę: **ERIS**.
-
-- Jeśli masz już zainstalowany inny root/launcher i **potrafi on uruchomić `payload.sh` z katalogu głównego USB jako root** (tak jak ERIS/SINON), możesz pominąć instalację ERIS i przejść do „Pobierz NDG”.
-- Jeśli „NoDis” jest osobnym programem, linkiem lub nazwą z jakiegoś forum — otwórz issue w tym forku z linkiem/screenshotem. Nie mieszaj nieznanych jailbreaków „na wszelki wypadek”.
-
 ---
 
 ## Krok 1 — zainstaluj ERIS
