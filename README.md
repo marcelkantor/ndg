@@ -19,10 +19,12 @@ Po przejściu wszystkich kroków na Twoim IONIQ 5 działają:
 - **ręczny preconditioning** z ekranu NDG;
 - **N Sound** — wirtualny dźwięk silnika, domyślnie **wyłączony**, uruchamiany ręcznie z menu.
 
-**Wersja codzienna: [`NDG-260820-daily-v14.zip`](https://github.com/marcelkantor/ndg/releases/latest/download/NDG-260820-daily-v14.zip)**  
-SHA-256: `6bbe514923d933b0e1077ca72dbc28958774b8a1cfc6305544738d20361e8409`
+**Wersja codzienna: [`NDG-260820-daily-v15.zip`](https://github.com/marcelkantor/ndg/releases/latest/download/NDG-260820-daily-v15.zip)**  
+SHA-256: `58f1c18c5398cfaa705257eadf021c877bcf5653a17f92af5cf4b3cb41967adf`
 
 Wersja daily ma wyłączone narzędzia deweloperskie i zapis diagnostyczny. N Sound nie odzywa się sam. Funkcje EV, bezprzewodowe AA, HUD i preconditioning są gotowe do użytku.
+
+**Statusy w hubie (v15):** funkcje zweryfikowane na tym konkretnym aucie — Android Auto, EV-model, HUD, Preconditioning i N Sound — nie mają już etykiet `untested`/`theory`; hub pokazuje je jako sprawdzone. Etykiety pozostają wyłącznie przy funkcjach, których **nie zweryfikowano**: dashboardach Battery/Power, Speed/Chassis, ADAS i Climate, eksperymentalnym Profile, CarPlay oraz ręcznym CAN TX. Nie są to ukryte gotowe funkcje — po prostu brakuje dla nich testów na IONIQ 5 260820.
 
 ---
 
@@ -67,10 +69,10 @@ ERIS zostaje w systemie. Do NDG nie potrzebujesz ponownie wgrywać `VarUpgrade` 
 ## Krok 2 — pobierz i rozpakuj NDG na drugi nośnik
 
 1. Weź drugi czysty nośnik FAT32/exFAT (albo wyczyść pierwszy po tym, jak ERIS jest już zainstalowany i potwierdzony).
-2. Pobierz **[NDG-260820-daily-v14.zip](https://github.com/marcelkantor/ndg/releases/latest/download/NDG-260820-daily-v14.zip)** z sekcji **Releases** tego forka.
-3. Sprawdź sumę SHA-256 pliku ZIP (Windows PowerShell: `Get-FileHash .\NDG-260820-daily-v14.zip`):
-   `6bbe514923d933b0e1077ca72dbc28958774b8a1cfc6305544738d20361e8409`
-4. **Rozpakuj całą zawartość ZIP-a bezpośrednio do katalogu głównego nośnika.** Na końcu w katalogu głównym USB muszą być m.in. `payload.sh`, `ndg_runner.sh`, foldery `bin/`, `modules/` i plik `ZACZNIJ-TUTAJ-NDG-IONIQ5.txt`. **Nie zostawiaj tego w podfolderze** typu `NDG-260820-daily-v14\...`.
+2. Pobierz **[NDG-260820-daily-v15.zip](https://github.com/marcelkantor/ndg/releases/latest/download/NDG-260820-daily-v15.zip)** z sekcji **Releases** tego forka.
+3. Sprawdź sumę SHA-256 pliku ZIP (Windows PowerShell: `Get-FileHash .\NDG-260820-daily-v15.zip`):
+   `58f1c18c5398cfaa705257eadf021c877bcf5653a17f92af5cf4b3cb41967adf`
+4. **Rozpakuj całą zawartość ZIP-a bezpośrednio do katalogu głównego nośnika.** Na końcu w katalogu głównym USB muszą być m.in. `payload.sh`, `ndg_runner.sh`, foldery `bin/`, `modules/` i plik `ZACZNIJ-TUTAJ-NDG-IONIQ5.txt`. **Nie zostawiaj tego w podfolderze** typu `NDG-260820-daily-v15\...`.
 
 Nie ściągaj zwykłego NDG z upstreamu jako zamiennika: oryginalny projekt nie ma jeszcze pełnego portu dla 260820. To wydanie w tym forku zawiera potrzebne porty i jest tym, które zostało sprawdzone.
 
@@ -100,7 +102,7 @@ Nie ściągaj zwykłego NDG z upstreamu jako zamiennika: oryginalny projekt nie 
 
 - **Uruchamianie:** auto w READY + nośnik NDG w porcie danych. NDG potrzebuje zwykle kilkudziesięciu sekund. Bezprzewodowe AA łączy się samo.
 - **Zatrzymanie:** wyłącz auto, poczekaj aż zgaśnie ekran, wyjmij nośnik. Po restarcie bez nośnika auto jest fabryczne — NDG działa tylko z RAM. **ERIS zostaje zainstalowany** (to jego normalne działanie).
-- **N Sound:** w v14 domyślnie się nie włącza. Wejdź w NDG → N Sound → Start/Stop, gdy chcesz. Głośność 80 i profil I5 turbo możesz zmienić na stronie. Działa z muzyką z AA/Bluetooth/USB. Z radiem FM nie zagra (tuner ma osobną ścieżkę audio), ale samo radio działa normalnie.
+- **N Sound:** w v15 domyślnie się nie włącza. Wejdź w NDG → N Sound → Start/Stop, gdy chcesz. Głośność 80 i profil I5 turbo możesz zmienić na stronie. Działa z muzyką z AA/Bluetooth/USB. Z radiem FM nie zagra (tuner ma osobną ścieżkę audio), ale samo radio działa normalnie.
 - **Preconditioning:** włączony automatycznie dla tras do ładowarek. Grzałka to prawdziwe pobieranie energii z baterii — testuj świadomie na postoju z nadzorem. Ręczny timer jest na stronie Preconditioning. Jeśli chcesz wyłączyć automat: NDG Settings → `AA_PRECOND=0`.
 - **Ustawienia:** są na nośniku w `ndg-settings.conf`. Możesz je zmieniać w ekranie NDG Settings; nie edytuj ich ręcznie, jeśli nie wiesz co robisz.
 

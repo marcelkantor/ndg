@@ -19,10 +19,12 @@ After completing every step, these features work on your IONIQ 5:
 - **manual preconditioning** from the NDG screen;
 - **N Sound** — synthetic engine audio, **off by default**, started manually from the menu.
 
-**Daily build: [`NDG-260820-daily-v14.zip`](https://github.com/marcelkantor/ndg/releases/latest/download/NDG-260820-daily-v14.zip)**  
-SHA-256: `6bbe514923d933b0e1077ca72dbc28958774b8a1cfc6305544738d20361e8409`
+**Daily build: [`NDG-260820-daily-v15.zip`](https://github.com/marcelkantor/ndg/releases/latest/download/NDG-260820-daily-v15.zip)**  
+SHA-256: `58f1c18c5398cfaa705257eadf021c877bcf5653a17f92af5cf4b3cb41967adf`
 
 The daily build has developer tools and diagnostic recording disabled. N Sound does not start by itself. The EV, wireless AA, HUD and preconditioning features are ready to use.
+
+**Hub badges (v15):** features verified on this exact car — Android Auto, EV model, HUD, Preconditioning and N Sound — no longer carry `untested`/`theory` badges; the hub shows them as tested. The badges remain only on features that have **not** been validated here: the Battery/Power, Speed/Chassis, ADAS and Climate dashboards, exploratory Profile, CarPlay and manual CAN TX. They are not hidden working features — they simply have not been tested on a 260820 IONIQ 5 yet.
 
 ---
 
@@ -67,10 +69,10 @@ ERIS stays installed in the system. For NDG you do not need to install `VarUpgra
 ## Step 2 — download and extract NDG to the second USB drive
 
 1. Take a second clean FAT32/exFAT drive (or wipe the first one only after ERIS is installed and confirmed).
-2. Download **[NDG-260820-daily-v14.zip](https://github.com/marcelkantor/ndg/releases/latest/download/NDG-260820-daily-v14.zip)** from this fork's **Releases** section.
-3. Verify the ZIP SHA-256 (Windows PowerShell: `Get-FileHash .\NDG-260820-daily-v14.zip`):
-   `6bbe514923d933b0e1077ca72dbc28958774b8a1cfc6305544738d20361e8409`
-4. **Extract the entire ZIP directly into the root of the USB drive.** At the end, the USB root must contain, among others, `payload.sh`, `ndg_runner.sh`, the `bin/` and `modules/` folders and `ZACZNIJ-TUTAJ-NDG-IONIQ5.txt`. **Do not leave everything inside a subfolder** such as `NDG-260820-daily-v14\...`.
+2. Download **[NDG-260820-daily-v15.zip](https://github.com/marcelkantor/ndg/releases/latest/download/NDG-260820-daily-v15.zip)** from this fork's **Releases** section.
+3. Verify the ZIP SHA-256 (Windows PowerShell: `Get-FileHash .\NDG-260820-daily-v15.zip`):
+   `58f1c18c5398cfaa705257eadf021c877bcf5653a17f92af5cf4b3cb41967adf`
+4. **Extract the entire ZIP directly into the root of the USB drive.** At the end, the USB root must contain, among others, `payload.sh`, `ndg_runner.sh`, the `bin/` and `modules/` folders and `ZACZNIJ-TUTAJ-NDG-IONIQ5.txt`. **Do not leave everything inside a subfolder** such as `NDG-260820-daily-v15\...`.
 
 Do not use the generic upstream NDG release as a substitute: upstream does not yet have the complete 260820 port. This release in this fork contains the necessary ports and is the one that was tested on the car.
 
@@ -100,7 +102,7 @@ Do not use the generic upstream NDG release as a substitute: upstream does not y
 
 - **Starting:** car in READY + NDG drive in the data port. NDG usually needs a few dozen seconds. Wireless AA connects by itself.
 - **Stopping:** switch the car off, wait until the screen turns off, then remove the drive. After restarting without the drive the car is stock again — NDG only runs from RAM. **ERIS stays installed** (that is its normal operation).
-- **N Sound:** in v14 it is off by default. Go to NDG → N Sound → Start/Stop when you want it. You can change volume 80 and the I5 turbo profile on that page. It works with AA/Bluetooth/USB music. It will not play with FM radio (the tuner uses a separate audio path), but the radio itself works normally.
+- **N Sound:** in v15 it is off by default. Go to NDG → N Sound → Start/Stop when you want it. You can change volume 80 and the I5 turbo profile on that page. It works with AA/Bluetooth/USB music. It will not play with FM radio (the tuner uses a separate audio path), but the radio itself works normally.
 - **Preconditioning:** enabled automatically for charging-station routes. The battery heater is a real energy consumer — test consciously while parked and supervised. The manual timer is on the Preconditioning page. To disable the automatic trigger: NDG Settings → `AA_PRECOND=0`.
 - **Settings:** live on the drive in `ndg-settings.conf`. You can change them from the NDG Settings screen; do not edit the file by hand unless you know what you are doing.
 
